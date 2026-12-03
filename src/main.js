@@ -567,7 +567,7 @@ function render() {
           <div class="panel panel-about">
             <span class="ghost-num" aria-hidden="true">02</span>
             <div class="panel-content">
-              <p class="eyebrow">Tentang Saya</p>
+              <p class="eyebrow">Tentang</p>
               <h2 class="section-title">${site.about.heading}</h2>
               <p class="about-text">${site.about.text}</p>
               <div class="skill-list" id="skill-list">

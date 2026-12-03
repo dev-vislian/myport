@@ -84,7 +84,7 @@ export const site = {
   ],
 
   about: {
-    heading: 'Intro',
+    heading: '',
     text: 'Keeping it lowkey, suka bikin project random/absurd, sebagian masih WIP',
     skills: [],
     facts: [
