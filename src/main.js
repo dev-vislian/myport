@@ -51,14 +51,16 @@ function initDepthMeter() {
 
   const getTargets = () => {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
+    let last = 0
     return sections.map((sec, i) => {
       if (i === 0) return 0
       const content = $('.container', sec) || sec
       const rect = content.getBoundingClientRect()
       const absTop = rect.top + window.scrollY
-      // center content in viewport
       const target = absTop + content.offsetHeight / 2 - window.innerHeight / 2
-      return clamp(target, 0, maxScroll)
+      const v = clamp(target, last, maxScroll)
+      last = v
+      return v
     })
   }
 
@@ -81,7 +83,6 @@ function initDepthMeter() {
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight)
     const y = clamp(window.scrollY, 0, maxScroll)
 
-    // dot centers in track pixels
     const trackH = track.clientHeight
     const dotCenters = dots.map(d => {
       const r = d.getBoundingClientRect()
@@ -89,21 +90,22 @@ function initDepthMeter() {
       return r.top - tr.top + r.height / 2
     })
 
-    // active = last target we've reached
-    let activeIdx = 0
-    for (let i = 0; i < targets.length; i++) {
-      if (y >= targets[i] - 2) activeIdx = i
+    let i = 0
+    while (i < targets.length - 1 && y >= targets[i + 1]) i++
+
+    let fillPx = dotCenters[i]
+    if (i < targets.length - 1) {
+      const a = targets[i]
+      const b = targets[i + 1]
+      const t = clamp((y - a) / Math.max(1, b - a), 0, 1)
+      fillPx = lerp(dotCenters[i], dotCenters[i + 1], t)
+    } else {
+      fillPx = dotCenters[targets.length - 1]
     }
 
-    // interpolate fill height to reach dot center at target
-    let fillPx = dotCenters[0]
-    if (activeIdx >= targets.length - 1) {
-      fillPx = dotCenters[dotCenters.length - 1]
-    } else {
-      const a = targets[activeIdx]
-      const b = targets[activeIdx + 1]
-      const t = clamp((y - a) / Math.max(1, b - a), 0, 1)
-      fillPx = lerp(dotCenters[activeIdx], dotCenters[activeIdx + 1], t)
+    let activeIdx = 0
+    for (let j = 0; j < dotCenters.length; j++) {
+      if (fillPx >= dotCenters[j] - 0.5) activeIdx = j
     }
 
     progressFill.style.height = `${clamp(fillPx, 0, trackH)}px`
@@ -111,9 +113,11 @@ function initDepthMeter() {
   }
 
   const refresh = () => { targets = getTargets(); updateFill() }
+  const ro = new ResizeObserver(refresh)
+  sections.forEach(s => ro.observe(s))
+
   window.addEventListener('scroll', updateFill, { passive: true })
   window.addEventListener('resize', refresh)
-  // recalc after layout settles
   requestAnimationFrame(refresh)
   setTimeout(refresh, 300)
 }
@@ -554,21 +558,35 @@ function render() {
     </section>
 
     <!-- Tentang -->
-    <section id="tentang" class="section">
-      <div class="zigzag" aria-hidden="true">
+    <section id="tentang" class="section about-section">
+      <div class="about-divider zigzag" aria-hidden="true">
         <svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 10 L10 0 L20 20 L30 0 L40 20 L50 0 L60 20 L70 0 L80 20 L90 0 L100 20" fill="none" stroke="var(--accent)" stroke-width="2"/></svg>
       </div>
-      <div class="container">
-        <div class="about-grid">
-          <div>
-            <p class="eyebrow">Tentang saya</p>
-            <h2 class="section-title">Tentang<br>Saya</h2>
-            <p class="about-text">${site.about.text}</p>
+      <div class="container about-container">
+        <div class="about-panels">
+          <div class="panel panel-about">
+            <span class="ghost-num" aria-hidden="true">02</span>
+            <div class="panel-content">
+              <p class="eyebrow">Tentang Saya</p>
+              <h2 class="section-title">${site.about.heading}</h2>
+              <p class="about-text">${site.about.text}</p>
+              <div class="skill-list" id="skill-list">
+                ${site.about.skills.map(s => `<span class="skill-item"><svg viewBox="0 0 24 24" fill="currentColor" width="18" height="18" aria-hidden="true"><path d="M12 2L2 14h9l-1 8 10-12h-9z"/></svg><span>${s}</span></span>`).join('')}
+              </div>
+            </div>
           </div>
-          <div>
-            <p class="eyebrow">Skill</p>
-            <div class="skill-list">
-              ${site.about.skills.map(s => `<span class="skill">${s}</span>`).join('')}
+          <div class="panel panel-facts">
+            <span class="ghost-num" aria-hidden="true">03</span>
+            <div class="panel-content">
+              <p class="eyebrow">Lembar Fakta</p>
+              <div class="fact-list">
+                ${site.about.facts.map(f => `
+                  <div class="fact-row">
+                    <span class="fact-label">${f.label}</span>
+                    <span class="fact-value">${f.value}</span>
+                  </div>
+                `).join('')}
+              </div>
             </div>
           </div>
         </div>
@@ -591,34 +609,26 @@ function render() {
     </section>
 
     <!-- Kontak -->
-    <section id="kontak" class="section">
-      <div class="container">
-        <div class="contact-grid">
-          <div>
-            <p class="eyebrow">Kontak</p>
-            <h2 class="section-title">Kontak</h2>
-            <p class="contact-text">${site.contact.text}</p>
-          </div>
-          <ul class="contact-list">
-            ${site.contact.links.filter(l => l.value && l.value !== '[ISI DI SINI]').map(l => `
-              <li>
-                <a class="contact-link" href="${l.href}" target="_blank" rel="noopener">
-                  <div>
-                    <span class="label">${l.label}</span>
-                    <div class="value">${l.value}</div>
-                  </div>
-                  <span class="arrow">→</span>
-                </a>
-              </li>
-            `).join('')}
-          </ul>
+    <section id="kontak" class="section contact-section">
+      <div class="contact-panel">
+        <span class="ghost-num" aria-hidden="true">04</span>
+        <div class="contact-content">
+          <p class="eyebrow">Kontak</p>
+          <h2 class="contact-title">${site.contact.heading}</h2>
+          <p class="contact-text">${site.contact.text}</p>
+          <a class="contact-cta" href="https://www.instagram.com/dangovis_/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>
+            <span>dangovis_</span>
+          </a>
+        </div>
+        <div class="contact-divider zigzag" aria-hidden="true">
+          <svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 10 L10 0 L20 20 L30 0 L40 20 L50 0 L60 20 L70 0 L80 20 L90 0 L100 20" fill="none" stroke="var(--accent)" stroke-width="1.5"/></svg>
+        </div>
+        <div class="contact-copyright">
+          <p class="copyright-line">${site.footer.note}</p>
         </div>
       </div>
     </section>
-
-    <footer>
-      <div class="container">${site.footer.note}</div>
-    </footer>
   `
 }
 
@@ -626,8 +636,31 @@ function render() {
    Init
    ========================================================= */
 render()
+
+function initAboutAnimations() {
+  const isReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (isReduced) return
+  const skills = $$('.skill-item')
+  const obs = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        skills.forEach((s, i) => {
+          setTimeout(() => {
+            s.style.opacity = '1'
+            s.style.transform = 'translateY(0)'
+          }, i * 80)
+        })
+        obs.unobserve(entry.target)
+      }
+    })
+  }, { threshold: 0.25 })
+  const list = $('#skill-list')
+  if (list) obs.observe(list)
+}
+
 initTheme()
 initDepthMeter()
 initStage()
 initScrollReveal()
 initProjectsDeck()
+initAboutAnimations()

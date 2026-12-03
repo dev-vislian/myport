@@ -87,20 +87,24 @@ export const site = {
     heading: 'Tentang Saya',
     text: '[ISI DI SINI]',
     skills: ['[ISI DI SINI]', '[ISI DI SINI]', '[ISI DI SINI]'],
-  },
-
-  contact: {
-    heading: 'Kontak',
-    text: '[ISI DI SINI]',
-    links: [
-      { label: 'Email', value: '[ISI DI SINI]', href: 'mailto:[ISI DI SINI]' },
-      { label: 'GitHub', value: '[ISI DI SINI]', href: '[ISI DI SINI]' },
-      { label: 'LinkedIn', value: '[ISI DI SINI]', href: '[ISI DI SINI]' },
-      { label: 'Instagram', value: '[ISI DI SINI]', href: '[ISI DI SINI]' },
+    facts: [
+      { label: 'Email', value: '[ISI DI SINI]' },
+      { label: 'GitHub', value: '[ISI DI SINI]' },
+      { label: 'LinkedIn', value: '[ISI DI SINI]' },
+      { label: 'Instagram', value: '[ISI DI SINI]' },
     ],
   },
 
+  contact: {
+    heading: 'Saling Follow yuuk!',
+    text: 'Say hi, nggak gigit kok.',
+    links: [
+      { label: 'Instagram', value: '@dangovis_', href: 'https://www.instagram.com/dangovis_/' }
+    ]
+  },
+
   footer: {
-    note: 'Dibuat dengan cepat, tajam, dan tegas. [ISI DI SINI]',
+    note: '2026 · Demon Slayer: Kimetsu no Yaiba © Koyoharu Gotouge / Shueisha, Aniplex, ufotable.',
+    credit: '',
   },
 }
