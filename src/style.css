@@ -910,6 +910,14 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
   overflow-wrap: anywhere;
 }
 
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 4px;
+}
 .contact-cta {
   display: inline-flex;
   align-items: center;

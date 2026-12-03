@@ -88,10 +88,9 @@ export const site = {
     text: 'Keeping it lowkey, suka bikin project random/absurd, sebagian masih WIP',
     skills: [],
     facts: [
-      { label: 'Email', value: '[ISI DI SINI]' },
-      { label: 'GitHub', value: '[ISI DI SINI]' },
-      { label: 'LinkedIn', value: '[ISI DI SINI]' },
-      { label: 'Instagram', value: '[ISI DI SINI]' },
+      { label: 'Lokasi', value: 'Bogor, Indonesia' },
+      { label: 'Focus', value: 'Frontend development' },
+      { label: 'Catatan', value: 'segini dulu aja nanti jatuhnya doxing xd' }
     ],
   },
 
@@ -99,7 +98,8 @@ export const site = {
     heading: 'Saling Follow yuuk!',
     text: 'Say hi, nggak gigit kok.',
     links: [
-      { label: 'Instagram', value: '@dangovis_', href: 'https://www.instagram.com/dangovis_/' }
+      { label: 'Instagram', value: 'dangovis_', href: 'https://www.instagram.com/dangovis_/' },
+      { label: 'Discord', value: 'vislian', href: 'https://discord.com/users/966111495131906088' }
     ]
   },
 

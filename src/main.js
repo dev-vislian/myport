@@ -578,7 +578,7 @@ function render() {
           <div class="panel panel-facts">
             <span class="ghost-num" aria-hidden="true">03</span>
             <div class="panel-content">
-              <p class="eyebrow">Lembar Fakta</p>
+              <p class="eyebrow">Lembar Kecil</p>
               <div class="fact-list">
                 ${site.about.facts.map(f => `
                   <div class="fact-row">
@@ -616,10 +616,24 @@ function render() {
           <p class="eyebrow">Kontak</p>
           <h2 class="contact-title">${site.contact.heading}</h2>
           <p class="contact-text">${site.contact.text}</p>
-          <a class="contact-cta" href="https://www.instagram.com/dangovis_/" target="_blank" rel="noopener noreferrer">
-            <svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>
-            <span>dangovis_</span>
-          </a>
+          <div class="contact-actions">
+            ${site.contact.links.map((link) => {
+              const SVG = `<svg viewBox="0 0 24 24" fill="currentColor" width="20" height="20" aria-hidden="true"><path d="M13 2L3 14h9l-1 8 10-12h-9z"/></svg>`;
+              if (link.label === 'Instagram') {
+                return `<a class="contact-cta" href="${link.href}" target="_blank" rel="noopener noreferrer">
+                          ${SVG}
+                          <span>${link.value}</span>
+                        </a>`;
+              }
+              if (link.label === 'Discord') {
+                return `<a class="contact-cta" href="${link.href}" target="_blank" rel="noopener noreferrer">
+                          ${SVG}
+                          <span>${link.value}</span>
+                        </a>`;
+              }
+              return '';
+            }).join('')}
+          </div>
         </div>
         <div class="contact-divider zigzag" aria-hidden="true">
           <svg viewBox="0 0 100 20" preserveAspectRatio="none"><path d="M0 10 L10 0 L20 20 L30 0 L40 20 L50 0 L60 20 L70 0 L80 20 L90 0 L100 20" fill="none" stroke="var(--accent)" stroke-width="1.5"/></svg>
