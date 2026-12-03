@@ -84,9 +84,9 @@ export const site = {
   ],
 
   about: {
-    heading: 'Tentang Saya',
-    text: '[ISI DI SINI]',
-    skills: ['[ISI DI SINI]', '[ISI DI SINI]', '[ISI DI SINI]'],
+    heading: 'Intro',
+    text: 'Keeping it lowkey, suka bikin project random/absurd, sebagian masih WIP',
+    skills: [],
     facts: [
       { label: 'Email', value: '[ISI DI SINI]' },
       { label: 'GitHub', value: '[ISI DI SINI]' },
