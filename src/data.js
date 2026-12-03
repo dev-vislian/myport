@@ -98,8 +98,8 @@ export const site = {
     heading: 'Saling Follow yuuk!',
     text: 'Say hi, nggak gigit kok.',
     links: [
-      { label: 'Instagram', value: 'dangovis_', href: 'https://www.instagram.com/dangovis_/' },
-      { label: 'Discord', value: 'vislian', href: 'https://discord.com/users/966111495131906088' }
+      { label: 'Instagram', value: 'Instagram', href: 'https://www.instagram.com/dangovis_/' },
+      { label: 'Discord', value: 'Discord', href: 'https://discord.com/users/966111495131906088' }
     ]
   },
 
