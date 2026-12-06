@@ -154,7 +154,7 @@ function initStage() {
   vids.forEach((v, i) => {
     v.muted = true
     v.playsInline = true
-    v.preload = 'auto'
+    v.preload = 'metadata' // Ubah dari auto ke metadata
     v.loop = false
     if (i === 0) {
       v.classList.add('v1')
@@ -162,8 +162,6 @@ function initStage() {
       v.classList.add('v2')
       v.style.opacity = '0'
     }
-    // preload second from start (load a bit)
-    v.load()
   })
 
   // force poster
