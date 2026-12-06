@@ -571,9 +571,9 @@ function render() {
           <h2 class="section-title animate-in">Project</h2>
           <p class="section-lead">${site.hero.projectLead}</p>
         </div>
-        <div class="projects-deck" id="projects-deck">
-          ${site.projects.map(cardHTML).join('')}
-        </div>
+<div class="projects-deck" id="projects-deck">
+           ${site.projects.map(cardHTML).join('')}
+         </div>
         <div class="projects-dots" id="projects-dots"></div>
       </div>
     </section>
