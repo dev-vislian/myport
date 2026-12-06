@@ -431,18 +431,54 @@ function initStage() {
 /* =========================================================
    Render project cards (reusable)
    ========================================================= */
+function hasValidUrl(url) {
+  if (!url || typeof url !== 'string') return false
+  const value = url.trim()
+  if (!value || value === '#' || value === 'Oh, hi.') return false
+  if (/\s/.test(value)) return false
+  try {
+    const parsed = new URL(value)
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
+  } catch (_) {
+    return false
+  }
+}
+
 function cardHTML(p) {
-  const tags = (p.tags || []).map(t => `<span class="tag">${t}</span>`).join('')
-  const img = p.image
-    ? `<img src="${p.image}" alt="${p.title}" loading="lazy" />`
-    : `<span>${p.title}</span>`
+  const url = hasValidUrl(p.url) ? p.url.trim() : ''
+  const title = p.title && p.title !== 'Oh, hi.' ? p.title : 'Project Baru'
+  const description = p.description && p.description !== 'Oh, hi.' ? p.description : 'Belum ada deskripsi untuk project ini.'
+
+  if (!url) {
+    return `
+      <article class="card dev-mode">
+        <div class="card-dev-badge">Still Development</div>
+        <div class="card-img">
+          <span>Project masih dalam pengerjaan</span>
+        </div>
+        <h3 class="card-title">${title}</h3>
+        <p class="card-desc">${description}</p>
+        <div class="card-tags">
+          <span class="tag">WIP</span>
+        </div>
+        <span class="card-btn is-disabled" aria-disabled="true">Belum tersedia</span>
+      </article>`
+  }
+
+  const tags = (p.tags || [])
+    .filter(t => t && t !== 'Oh, hi.')
+    .map(t => `<span class="tag">${t}</span>`)
+    .join('')
+  const img = p.image && p.image.trim()
+    ? `<img src="${p.image}" alt="${title}" loading="lazy" />`
+    : `<span>${title}</span>`
   return `
     <article class="card">
       <div class="card-img">${img}</div>
-      <h3 class="card-title">${p.title}</h3>
-      <p class="card-desc">${p.description}</p>
+      <h3 class="card-title">${title}</h3>
+      <p class="card-desc">${description}</p>
       <div class="card-tags">${tags}</div>
-      <a class="card-btn" href="${p.url}" target="_blank" rel="noopener">Buka project</a>
+      <a class="card-btn" href="${url}" target="_blank" rel="noopener noreferrer">Buka project</a>
     </article>`
 }
 

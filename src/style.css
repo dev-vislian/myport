@@ -420,6 +420,42 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
 .projects-deck .card.is-active {
   pointer-events: auto;
 }
+.projects-deck .card.dev-mode {
+  border-style: dashed;
+  border-color: rgba(245,200,66,.35);
+  background: rgba(19,26,46,.55);
+}
+.projects-deck .card.dev-mode .card-img {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  background: linear-gradient(135deg, rgba(255,255,255,.04), rgba(245,200,66,.06));
+}
+.projects-deck .card-dev-badge {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 2;
+  padding: 6px 10px;
+  border-radius: 999px;
+  background: rgba(245,200,66,.14);
+  border: 1px solid rgba(245,200,66,.35);
+  color: var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+}
+.projects-deck .card-btn.is-disabled {
+  opacity: .6;
+  cursor: not-allowed;
+  pointer-events: none;
+  background: rgba(245,200,66,.18);
+  color: var(--fg-soft);
+}
 
 @media (max-width: 900px) {
   .projects-deck .card {
