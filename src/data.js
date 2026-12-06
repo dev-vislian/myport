@@ -1,19 +1,19 @@
 export const site = {
   meta: {
-    title: 'Portofolio — [ISI DI SINI]',
-    description: 'Portofolio pribadi [ISI DI SINI]. Jelajahi project-project yang sudah saya buat.',
+    title: 'Portofolio — Oh, hi.',
+    description: 'Portofolio pribadi Oh, hi.. Jelajahi project-project yang sudah saya buat.',
     ogImage: '',
-    author: '[ISI DI SINI]',
+    author: 'Oh, hi.',
     themeColor: '#0a0e1a',
   },
 
   hero: {
-    eyebrow: 'Pembangun Web · Pecinta Petir',
-    name: '[ISI DI SINI]',
-    tagline: 'Aku bukan hero. Tapi aku bisa bikin pintu terbuka.',
-    scrollHint: 'Gulir untuk masuk',
-    projectTitle: 'Project',
-    projectLead: 'Gerbang berikutnya. Pilih satu.',
+    eyebrow: 'A LITTLE OF MY WORK',
+    name: 'Oh, hi!',
+    tagline: 'till improv, so pls be nice :)',
+    scrollHint: 'Scroll Down',
+    projectTitle: 'V',
+    projectLead: 'Lanjut',
   },
 
   nav: [
@@ -60,26 +60,26 @@ export const site = {
 
   projects: [
     {
-      title: 'Aplikasi Belajar Bahasa Jepang',
+      title: 'VLearn',
       description:
         'Latihan JLPT dari Hiragana-Katakana sampai N1. Ada flashcard dan kuis untuk menguji ingatan.',
       tags: ['React', 'JavaScript', 'CSS'],
       image: '',
-      url: 'https://github.com/[ISI DI SINI]',
+      url: 'https://github.com/Oh, hi.',
     },
     {
-      title: '[ISI DI SINI]',
-      description: '[ISI DI SINI]',
-      tags: ['[ISI DI SINI]'],
+      title: 'Oh, hi.',
+      description: 'Oh, hi.',
+      tags: ['Oh, hi.'],
       image: '',
-      url: '[ISI DI SINI]',
+      url: 'Oh, hi.',
     },
     {
-      title: '[ISI DI SINI]',
-      description: '[ISI DI SINI]',
-      tags: ['[ISI DI SINI]'],
+      title: 'Oh, hi.',
+      description: 'Oh, hi.',
+      tags: ['Oh, hi.'],
       image: '',
-      url: '[ISI DI SINI]',
+      url: 'Oh, hi.',
     },
   ],
 
@@ -90,7 +90,7 @@ export const site = {
     facts: [
       { label: 'Lokasi', value: 'Bogor, Indonesia' },
       { label: 'Focus', value: 'Frontend development' },
-      { label: 'Catatan', value: 'segini dulu aja nanti jatuhnya doxing xd' }
+      { label: 'Catatan', value: 'segini dulu aja.' }
     ],
   },
 

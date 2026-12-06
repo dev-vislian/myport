@@ -235,11 +235,6 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
   background: transparent;
   transition: perspective .15s ease-out;
 }
-.stage-pin::after {
-  content: ''; position: absolute; inset: 0;
-  background: radial-gradient(ellipse at center, transparent 40%, rgba(0,0,0,.75) 100%);
-  pointer-events: none; z-index: 50;
-}
 
 /* video stack */
 .video-bg { position: fixed; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; }
@@ -315,6 +310,8 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
 .hero-name {
   font-family: var(--font-display);
   font-size: clamp(48px, 12vw, 160px);
+  line-height: 1.15;
+  padding: 10px 0;
   background: linear-gradient(180deg, #fff, var(--accent));
   -webkit-background-clip: text; background-clip: text; color: transparent;
   text-shadow: 0 0 60px rgba(245,200,66,.35);
@@ -325,13 +322,14 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
   color: var(--fg-soft);
   max-width: 720px;
   transform: translateZ(20px);
+  text-shadow: 0 2px 8px rgba(0,0,0,.55);
 }
 .hero-scroll {
   margin-top: 40px; font-size: 13px; letter-spacing: .3em; text-transform: uppercase;
   color: var(--accent); opacity: .9;
-  animation: pulse 1.8s ease-in-out infinite;
+  animation: blink 1.6s ease-in-out infinite;
 }
-@keyframes pulse { 0%,100% { opacity: .4; transform: translateY(0); } 50% { opacity: 1; transform: translateY(6px); } }
+@keyframes blink { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
 
 .project-title-overlay {
   position: absolute; inset: 0; z-index: 40;
@@ -346,7 +344,7 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
   color: var(--accent);
   text-shadow: 0 0 40px rgba(0,0,0,0.8);
 }
-.project-title-overlay p { color: var(--fg); font-size: 18px; margin-top: 8px; font-weight: 500; }
+.project-title-overlay p { color: var(--fg); font-size: 18px; margin-top: 8px; font-weight: 500; animation: blink 1.6s ease-in-out infinite; text-shadow: 0 2px 10px rgba(0,0,0,.6); }
 
 /* cards at end of stage */
 .stage-cards {
