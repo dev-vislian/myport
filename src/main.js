@@ -434,7 +434,7 @@ function initStage() {
 function cardHTML(p) {
   const tags = (p.tags || []).map(t => `<span class="tag">${t}</span>`).join('')
   const img = p.image
-    ? `<img src="${p.image}" alt="${p.title}" />`
+    ? `<img src="${p.image}" alt="${p.title}" loading="lazy" />`
     : `<span>${p.title}</span>`
   return `
     <article class="card">
@@ -571,9 +571,11 @@ function render() {
           <h2 class="section-title animate-in">Project</h2>
           <p class="section-lead">${site.hero.projectLead}</p>
         </div>
-<div class="projects-deck" id="projects-deck">
-           ${site.projects.concat(site.projects).concat(site.projects).map(cardHTML).join('')}
-         </div>
+<div class="projects-viewport">
+          <div class="projects-deck" id="projects-deck">
+            ${site.projects.map(cardHTML).join('')}
+          </div>
+        </div>
         <div class="projects-dots" id="projects-dots"></div>
       </div>
     </section>
@@ -642,8 +644,107 @@ function initAboutAnimations() {
   if (list) obs.observe(list)
 }
 
+function initCarousel() {
+  const deck = $('#projects-deck')
+  const vp = $('.projects-viewport')
+  const dotsWrap = $('#projects-dots')
+  if (!deck || !vp) return
+
+  const total = site.projects.length
+  if (total === 0) return
+  let index = 0
+  let isDown = false
+  let startX = 0
+  let moved = false
+  const threshold = 40
+
+  // Render dots
+  if (dotsWrap) {
+    dotsWrap.innerHTML = ''
+    for (let i = 0; i < total; i++) {
+      const btn = document.createElement('button')
+      btn.className = 'project-dot' + (i === 0 ? ' active' : '')
+      btn.setAttribute('aria-label', `Project ${i + 1}`)
+      btn.addEventListener('click', () => { index = i; update() })
+      dotsWrap.appendChild(btn)
+    }
+  }
+
+  const getMetrics = () => {
+    const card = deck.querySelector('.card')
+    const gap = parseFloat(getComputedStyle(deck).gap) || 32
+    const cardW = card ? card.offsetWidth : 320
+    const offset = (vp.clientWidth - cardW) / 2
+    return { cardW, gap, offset }
+  }
+
+  const update = (animate = true) => {
+    const { cardW, gap, offset } = getMetrics()
+    deck.style.transition = animate ? 'transform .45s cubic-bezier(0.16,1,0.3,1)' : 'none'
+    deck.style.transform = `translateX(${offset - index * (cardW + gap)}px)`
+
+    const cards = $$('.card', deck)
+    cards.forEach((c, i) => {
+      const active = i === index
+      c.classList.toggle('is-active', active)
+      c.style.opacity = active ? '1' : '0.45'
+      c.style.transform = active ? 'scale(1.06)' : 'scale(0.92)'
+      c.style.filter = active ? 'none' : 'blur(1px)'
+      c.style.zIndex = active ? '5' : '1'
+    })
+
+    // Sync dots
+    if (dotsWrap) {
+      $$('.project-dot', dotsWrap).forEach((d, i) => {
+        d.classList.toggle('active', i === index)
+      })
+    }
+  }
+
+  const next = () => { index = (index + 1) % total; update() }
+  const prev = () => { index = (index - 1 + total) % total; update() }
+
+  const onDown = (x) => { isDown = true; moved = false; startX = x; deck.style.transition = 'none' }
+  const onMove = (x) => {
+    if (!isDown) return
+    const diff = x - startX
+    if (Math.abs(diff) > 4) moved = true
+    const { cardW, gap, offset } = getMetrics()
+    deck.style.transform = `translateX(${offset - index * (cardW + gap) + diff}px)`
+  }
+  const onUp = (x) => {
+    if (!isDown) return
+    isDown = false
+    const diff = x - startX
+    if (Math.abs(diff) > threshold) {
+      if (diff < 0) next(); else prev();
+    } else {
+      update()
+    }
+  }
+
+  vp.addEventListener('pointerdown', (e) => {
+    if (e.target.closest('a,button')) return
+    onDown(e.clientX)
+  })
+  vp.addEventListener('pointermove', (e) => onMove(e.clientX))
+  vp.addEventListener('pointerup', (e) => onUp(e.clientX))
+  vp.addEventListener('pointercancel', () => { isDown = false; update() })
+  vp.addEventListener('click', (e) => { if (moved) e.preventDefault() }, true)
+
+  vp.tabIndex = 0
+  vp.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') next()
+    if (e.key === 'ArrowLeft') prev()
+  })
+
+  window.addEventListener('resize', () => update(false))
+  update(false)
+}
+
 initTheme()
 initDepthMeter()
 initStage()
 initScrollReveal()
 initAboutAnimations()
+initCarousel()
