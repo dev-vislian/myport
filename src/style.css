@@ -390,21 +390,21 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
   gap: 32px;
   width: 100%;
   overflow-x: auto;
-  scroll-snap-type: x mandatory;
   padding-bottom: 24px;
   cursor: grab;
   scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
 }
 .projects-deck::-webkit-scrollbar { display: none; }
 .projects-deck:active { cursor: grabbing; }
 .projects-deck .card {
   min-width: 320px;
-  scroll-snap-align: start;
   background: rgba(19,26,46,.72);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(245,200,66,.18);
   border-radius: 14px;
   transition: border-color .2s, box-shadow .2s, transform .2s;
+  user-select: none;
 }
 .projects-deck .card:hover {
   border-color: var(--accent);

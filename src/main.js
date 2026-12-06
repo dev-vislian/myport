@@ -572,7 +572,7 @@ function render() {
           <p class="section-lead">${site.hero.projectLead}</p>
         </div>
 <div class="projects-deck" id="projects-deck">
-           ${site.projects.map(cardHTML).join('')}
+           ${site.projects.concat(site.projects).concat(site.projects).map(cardHTML).join('')}
          </div>
         <div class="projects-dots" id="projects-dots"></div>
       </div>
