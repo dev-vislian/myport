@@ -460,36 +460,6 @@ function initScrollReveal() {
   els.forEach(el => obs.observe(el))
 }
 
-function initProjectsDeck() {
-  const deck = $('#projects-deck')
-  const dots = $('#projects-dots')
-  if (!deck || !dots) return
-
-  const cards = $$('.card', deck)
-  cards.forEach((_, i) => {
-    const b = document.createElement('button')
-    b.className = 'project-dot' + (i === 0 ? ' active' : '')
-    b.setAttribute('aria-label', `Project ${i + 1}`)
-    b.addEventListener('click', () => {
-      cards[i].scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' })
-    })
-    dots.appendChild(b)
-  })
-
-  const sync = () => {
-    const mid = deck.scrollLeft + deck.clientWidth / 2
-    let active = 0
-    let best = Infinity
-    cards.forEach((c, i) => {
-      const center = c.offsetLeft + c.offsetWidth / 2
-      const d = Math.abs(center - mid)
-      if (d < best) { best = d; active = i }
-    })
-    $$('.project-dot', dots).forEach((d, i) => d.classList.toggle('active', i === active))
-  }
-  deck.addEventListener('scroll', sync, { passive: true })
-}
-
 /* =========================================================
    Render page
    ========================================================= */
@@ -676,5 +646,4 @@ initTheme()
 initDepthMeter()
 initStage()
 initScrollReveal()
-initProjectsDeck()
 initAboutAnimations()
