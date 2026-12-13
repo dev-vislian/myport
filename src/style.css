@@ -56,14 +56,7 @@
 }
 
 /* ========== LIGHT THEME READABILITY (mobile fallback poster only) ========== */
-[data-theme="light"] .fallback-poster {
-  background-image: url('/zenitsu-bg.jfif');
-  background-size: cover;
-  background-position: center;
-}
-[data-theme="light"] .fallback-poster::after {
-  background: linear-gradient(180deg, rgba(246,240,226,.85) 0%, rgba(246,240,226,.55) 100%);
-}
+/* Clean up previous light mode poster override as it's now handled by the general section */
 
 /* Desktop (video visible): keep hero text light so it stays readable over dark video. */
 [data-theme="light"] #project { background: rgba(246,240,226,.6); }
@@ -240,15 +233,16 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
 
   /* Mobile Light Mode Hero fix */
   html[data-theme="light"] .hero-name {
-    background: linear-gradient(180deg, var(--fg), var(--accent));
+    background: linear-gradient(180deg, #111, var(--accent));
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
-    text-shadow: none;
+    text-shadow: 0 2px 10px rgba(255,255,255,0.9);
   }
   html[data-theme="light"] .hero-tag {
-    color: var(--fg);
-    text-shadow: none;
+    color: #111;
+    font-weight: 600;
+    text-shadow: 0 1px 6px rgba(255,255,255,0.9);
   }
   html[data-theme="light"] .hero-scroll {
     color: var(--accent);
@@ -1252,19 +1246,25 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
 
 .fallback-poster {
   display: none; position: absolute; inset: 0;
+  overflow: hidden;
+  z-index: 0;
+}
+.fallback-poster::before {
+  content: ''; position: absolute; inset: -10px;
   background-image: url('/zenitsu-bg.jfif');
   background-size: cover;
   background-position: center;
-  background-repeat: no-repeat;
-  z-index: 0;
+  filter: blur(6px);
+  transform: scale(1.08);
 }
 .fallback-poster::after {
   content: ''; position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(10,14,26,.75) 0%, rgba(10,14,26,.45) 100%);
-  background-image:
-    linear-gradient(135deg, transparent 50%, rgba(245,200,66,.08) 50%),
-    linear-gradient(225deg, transparent 50%, rgba(245,200,66,.08) 50%);
-  background-size: 24px 24px; background-position: 0 0, 12px 0;
+  background: linear-gradient(180deg, rgba(10,14,26,.85) 0%, rgba(10,14,26,.6) 100%);
+}
+
+/* Light mode fallback poster overlay override */
+html[data-theme="light"] .fallback-poster::after {
+  background: linear-gradient(180deg, rgba(246,240,226,.92) 0%, rgba(246,240,226,.75) 100%);
 }
 
 /* tilt cursor effect */
