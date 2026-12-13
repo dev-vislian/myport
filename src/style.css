@@ -57,10 +57,12 @@
 
 /* ========== LIGHT THEME READABILITY (mobile fallback poster only) ========== */
 [data-theme="light"] .fallback-poster {
-  background: var(--bg);
+  background-image: url('/zenitsu-bg.jfif');
+  background-size: cover;
+  background-position: center;
 }
 [data-theme="light"] .fallback-poster::after {
-  opacity: 0.03;
+  background: linear-gradient(180deg, rgba(246,240,226,.85) 0%, rgba(246,240,226,.55) 100%);
 }
 
 /* Desktop (video visible): keep hero text light so it stays readable over dark video. */
@@ -1250,14 +1252,15 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
 
 .fallback-poster {
   display: none; position: absolute; inset: 0;
-  background:
-    radial-gradient(ellipse at 30% 40%, rgba(245,200,66,.25), transparent 60%),
-    radial-gradient(ellipse at 70% 70%, rgba(255,138,61,.2), transparent 60%),
-    linear-gradient(180deg, #0a0e1a 0%, #1a2240 50%, #0a0e1a 100%);
+  background-image: url('/zenitsu-bg.jfif');
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
   z-index: 0;
 }
 .fallback-poster::after {
   content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(10,14,26,.75) 0%, rgba(10,14,26,.45) 100%);
   background-image:
     linear-gradient(135deg, transparent 50%, rgba(245,200,66,.08) 50%),
     linear-gradient(225deg, transparent 50%, rgba(245,200,66,.08) 50%);
