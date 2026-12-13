@@ -2,7 +2,7 @@ export const site = {
   meta: {
     title: 'Portofolio — Oh, hi.',
     description: 'Portofolio pribadi Oh, hi.. Jelajahi project-project yang sudah saya buat.',
-    ogImage: '',
+    ogImage: '/og-image.webp',
     author: 'Oh, hi.',
     themeColor: '#0a0e1a',
   },

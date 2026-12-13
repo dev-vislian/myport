@@ -18,6 +18,10 @@ function initTheme() {
   const stored = localStorage.getItem('theme')
   if (stored) {
     document.documentElement.dataset.theme = stored
+  } else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
+    document.documentElement.dataset.theme = 'light'
+  } else {
+    document.documentElement.dataset.theme = 'dark'
   }
   const btn = $('.theme-toggle')
   if (!btn) return
