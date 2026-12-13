@@ -61,7 +61,20 @@
   background: linear-gradient(180deg, var(--fg), var(--accent));
   -webkit-background-clip: text;
   background-clip: text;
-  text-shadow: 0 2px 14px rgba(255,255,255,.55);
+  text-shadow: none;
+}
+[data-theme="light"] .hero-tag {
+  color: var(--fg);
+  text-shadow: none;
+}
+[data-theme="light"] .hero-scroll {
+  color: var(--accent);
+}
+[data-theme="light"] .fallback-poster {
+  background: var(--bg);
+}
+[data-theme="light"] .fallback-poster::after {
+  opacity: 0.03;
 }
 [data-theme="light"] .depth-meter {
   background: rgba(246,240,226,.7);
