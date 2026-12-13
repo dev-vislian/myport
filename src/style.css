@@ -55,67 +55,16 @@
   }
 }
 
-/* ========== LIGHT THEME READABILITY ========== */
-/* video-bg video shown for both themes; adjust text contrast via CSS below instead of hiding */
-[data-theme="light"] .hero-name {
-  background: linear-gradient(180deg, var(--fg), var(--accent));
-  -webkit-background-clip: text;
-  background-clip: text;
-  text-shadow: none;
-}
-[data-theme="light"] .hero-tag {
-  color: var(--fg);
-  text-shadow: none;
-}
-[data-theme="light"] .hero-scroll {
-  color: var(--accent);
-}
+/* ========== LIGHT THEME READABILITY (mobile fallback poster only) ========== */
 [data-theme="light"] .fallback-poster {
   background: var(--bg);
 }
 [data-theme="light"] .fallback-poster::after {
   opacity: 0.03;
 }
-[data-theme="light"] .depth-meter {
-  background: rgba(246,240,226,.7);
-  border-color: var(--line);
-}
-[data-theme="light"] .theme-toggle {
-  background: rgba(255,255,255,.6);
-  border-color: var(--line);
-}
-[data-theme="light"] .meter-dot::before {
-  background: var(--surface);
-  border-color: var(--line);
-}
-[data-theme="light"] .meter-dot span {
-  background: rgba(246,240,226,.95);
-  color: var(--fg);
-  border-color: var(--line);
-  box-shadow: 0 4px 16px rgba(80,60,0,.2);
-}
-[data-theme="light"] .meter-dot.active span { color: var(--accent); border-color: var(--accent); }
+
+/* Desktop (video visible): keep hero text light so it stays readable over dark video. */
 [data-theme="light"] #project { background: rgba(246,240,226,.6); }
-[data-theme="light"] #tentang {
-  background: linear-gradient(180deg, rgba(246,240,226,.5), rgba(246,240,226,.25));
-  border-block-color: var(--line);
-}
-[data-theme="light"] .panel { background: rgba(255,247,230,.85); }
-[data-theme="light"] .panel .section-title,
-[data-theme="light"] .about-text,
-[data-theme="light"] .skill-item,
-[data-theme="light"] .fact-value { color: var(--fg); }
-[data-theme="light"] .projects-deck .card,
-[data-theme="light"] .projects-deck .card.dev-mode {
-  background: rgba(255,247,230,.85);
-  border-color: var(--line);
-}
-[data-theme="light"] .projects-deck .card .card-title,
-[data-theme="light"] .projects-deck .card .card-desc { color: var(--fg); }
-[data-theme="light"] .contact-panel::before { background: rgba(255,247,230,.92); }
-[data-theme="light"] .contact-content .contact-title,
-[data-theme="light"] .contact-content .contact-text,
-[data-theme="light"] .copyright-line { color: var(--fg); }
 
 /* ========== RESET ========== */
 *,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -286,6 +235,22 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
   .meter-dot:hover span,
   .meter-dot:focus-visible span { opacity: 0; transform: translateY(-50%) translateX(8px); }
   .meter-dot.active span { opacity: 1; transform: translateY(-50%) translateX(0); }
+
+  /* Mobile Light Mode Hero fix */
+  html[data-theme="light"] .hero-name {
+    background: linear-gradient(180deg, var(--fg), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    text-shadow: none;
+  }
+  html[data-theme="light"] .hero-tag {
+    color: var(--fg);
+    text-shadow: none;
+  }
+  html[data-theme="light"] .hero-scroll {
+    color: var(--accent);
+  }
 }
 
 /* ========== STAGE ========== */
