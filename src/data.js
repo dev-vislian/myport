@@ -3,7 +3,7 @@ export const site = {
     title: 'Portofolio — Oh, hi.',
     description: 'Portofolio pribadi Oh, hi.. Jelajahi project-project yang sudah saya buat.',
     ogImage: '/og-image.webp',
-    author: 'Oh, hi.',
+    author: 'V',
     themeColor: '#0a0e1a',
   },
 
@@ -62,20 +62,20 @@ export const site = {
     {
       title: 'VLearn',
       description:
-        'Latihan JLPT dari Hiragana-Katakana sampai N1. Ada flashcard dan kuis untuk menguji ingatan.',
+        'Website belajar 日本',
       tags: ['React', 'JavaScript', 'CSS'],
       image: '',
       url: 'https://dev-vislian.github.io/VLearn-JLPT/',
     },
     {
-      title: 'Track My Face.',
+      title: 'Track My Calorie',
       description: '.',
       tags: ['.'],
       image: '',
       url: '.',
     },
     {
-      title: '404 Adventure',
+      title: 'Detect Cam',
       description: '.',
       tags: ['.'],
       image: '',
@@ -96,7 +96,7 @@ export const site = {
 
   contact: {
     heading: 'Saling Follow yuuk!',
-    text: 'Say hi, nggak gigit kok.',
+    text: 'Just say hi, wkwk.',
     links: [
       { label: 'Instagram', value: 'Instagram', href: 'https://www.instagram.com/dangovis_/' },
       { label: 'Discord', value: 'Discord', href: 'https://discord.com/users/966111495131906088' }

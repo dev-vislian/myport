@@ -529,6 +529,9 @@ function render() {
       </div>
     </nav>
 
+    <!-- Cursor Glow -->
+    <div class="cursor-glow" aria-hidden="true"></div>
+
     <!-- Video Background (full page) -->
     <div class="video-bg" aria-hidden="true">
       ${site.videos.map((src, i) => `<video src="${src}" muted playsinline preload="auto" class="${i===0?'v1':'v2'}"></video>`).join('')}
@@ -682,6 +685,31 @@ function initAboutAnimations() {
   if (list) obs.observe(list)
 }
 
+function initHaptic() {
+  return function vibrate() {
+    if ('vibrate' in navigator) navigator.vibrate(30)
+  }
+}
+
+
+
+function initDockedButtons() {
+  const buttons = $$('.contact-cta')
+  buttons.forEach(btn => {
+    btn.classList.add('docked-btn')
+    btn.addEventListener('touchstart', () => {
+      btn.style.transform = 'scale(1.08)'
+      if ('vibrate' in navigator) navigator.vibrate(15)
+    }, { passive: true })
+    btn.addEventListener('touchend', () => {
+      btn.style.transform = ''
+    })
+    btn.addEventListener('touchcancel', () => {
+      btn.style.transform = ''
+    })
+  })
+}
+
 function initCarousel() {
   const deck = $('#projects-deck')
   const vp = $('.projects-viewport')
@@ -755,10 +783,9 @@ function initCarousel() {
     isDown = false
     const diff = x - startX
     if (Math.abs(diff) > threshold) {
-      if (diff < 0) next(); else prev();
-    } else {
-      update()
-    }
+      if ('vibrate' in navigator) navigator.vibrate(20)
+      if (diff < 0) next(); else prev()
+    } else update()
   }
 
   vp.addEventListener('pointerdown', (e) => {
@@ -780,9 +807,20 @@ function initCarousel() {
   update(false)
 }
 
+function initCursorGlow() {
+  const cursor = $('.cursor-glow')
+  if (!cursor || window.matchMedia('(pointer: coarse)').matches) return
+  window.addEventListener('mousemove', (e) => {
+    cursor.style.left = `${e.clientX}px`
+    cursor.style.top = `${e.clientY}px`
+  })
+}
+
 initTheme()
 initDepthMeter()
 initStage()
 initScrollReveal()
 initAboutAnimations()
 initCarousel()
+initCursorGlow()
+initDockedButtons()

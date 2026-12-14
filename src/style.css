@@ -407,12 +407,12 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
   position: relative;
   overflow: hidden;
   width: 100%;
-  padding: 10px 0;
-  touch-action: pan-x;
+  padding: 24px 0;
+  touch-action: pan-y;
   user-select: none;
   -webkit-user-select: none;
-  mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, black 5%, black 95%, transparent 100%);
 }
 
 .projects-deck {
@@ -433,7 +433,7 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
   border-radius: 14px;
   transition: border-color .2s, box-shadow .2s, transform .2s, opacity .35s;
   user-select: none;
-  pointer-events: none;
+  pointer-events: auto;
 }
 .projects-deck .card.is-active {
   pointer-events: auto;
@@ -1141,7 +1141,7 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
   .section-lead { font-size: 15px !important; }
 
   /* --- Project Carousel --- */
-  .projects-viewport { margin-inline: -20px; padding-inline: 20px; }
+  .projects-viewport { margin-inline: -16px; padding-inline: 16px; touch-action: pan-y; mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%); -webkit-mask-image: linear-gradient(to right, transparent 0%, black 4%, black 96%, transparent 100%); }
   .projects-deck .card {
     flex: 0 0 100%;
     min-width: 0;
@@ -1257,4 +1257,34 @@ h1,h2,h3 { font-family: var(--font-display); letter-spacing: -0.02em; line-heigh
 /* focus */
 a:focus-visible, button:focus-visible, input:focus-visible {
   outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 8px;
+}
+
+/* ========== DYNAMIC DOCK (contact hold) ========== */
+.docked-btn { transition: transform .2s ease, box-shadow .2s ease; }
+.docked-btn:hover { transform: scale(1.08); box-shadow: 0 4px 12px rgba(245,197,24,.25); }
+
+/* ========== CUSTOM CURSOR GLOW ========== */
+.cursor-glow {
+  position: fixed;
+  width: 350px;
+  height: 350px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 200, 66, 0.15) 0%, rgba(255, 138, 61, 0.05) 50%, transparent 70%);
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+  z-index: 9999;
+  transition: width 0.3s, height 0.3s, opacity 0.3s;
+  will-change: transform;
+}
+@media (max-width: 768px), (prefers-reduced-motion: reduce) {
+  .cursor-glow { display: none; }
+}
+
+/* ========== VIEW TRANSITIONS / PAGE SMOOTH FADE ========== */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.section {
+  animation: fadeIn 0.6s cubic-bezier(0.16, 1, 0.3, 1) both;
 }
